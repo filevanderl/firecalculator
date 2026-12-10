@@ -19,7 +19,7 @@ input[type=checkbox]{width:16px;height:16px;padding:0;margin:0;accent-color:var(
 .check .sw{display:inline-block;width:14px;height:3px;border-radius:2px}
 .check input.pctIn{width:70px;padding:6px 8px;font-size:13px;margin-left:auto}
 .hint{font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:-2px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.metric{padding:17px;border:1px solid var(--line);border-radius:13px;background:#fbfcff}.metric .v{font-size:24px;font-weight:750;margin-top:5px}.metric .l{font-size:12px;color:var(--muted)}.metric .s{font-size:11px;color:var(--muted);margin-top:3px}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}.metric{padding:17px;border:1px solid var(--line);border-radius:13px;background:#fbfcff}.metric .v{font-size:24px;font-weight:750;margin-top:5px}.metric .l{font-size:12px;color:var(--muted)}.metric .s{font-size:11px;color:var(--muted);margin-top:3px}
 .chart{height:max(520px,68vh);position:relative}#chartHost{width:100%;height:100%}#chartHost svg{width:100%;height:100%;overflow:visible}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
 .tooltip{position:absolute;pointer-events:none;opacity:0;transition:opacity .08s;background:#172033;color:#fff;padding:7px 10px;border-radius:8px;font-size:12px;line-height:1.5;box-shadow:0 6px 16px #17203326;z-index:5;white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600}.hit{background:#eef8f1}.coast-hit{background:#eaf6fb}tr.coast-start td{border-top:2px solid #059669}tr.fire-start td{border-top:2px solid #ea580c}tr.contrib-end td{border-top:2px dashed #94a3b8}.small{font-size:12px;color:var(--muted);line-height:1.5}
@@ -37,6 +37,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px 7px;b
 aside .field{grid-template-columns:1fr 92px}aside .field label{white-space:nowrap}
 .explain{max-width:860px;margin:0 auto;padding:28px 34px}.explain h2{font-size:22px;margin:0 0 6px}.explain .lead{color:var(--muted);margin:0 0 8px;font-size:15px}.explain h3{font-size:17px;margin:26px 0 8px;padding-top:20px}.explain p{font-size:14.5px;line-height:1.65;margin:0 0 10px}.explain .ex{background:#f7f9fc;border-left:3px solid var(--accent);padding:10px 14px;border-radius:6px;font-size:14px;line-height:1.6;margin:6px 0 12px}
 .warn{background:#fff7ed;border:1px solid #fdba74;color:#9a3412;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:12px}
+.cards .ii:hover::after,.cards .ii:focus::after{left:auto;right:-8px}
 </style>
 </head>
 <body>
@@ -104,6 +105,7 @@ aside .field{grid-template-columns:1fr 92px}aside .field label{white-space:nowra
         <div class="metric"><div class="l"><span data-i18n="mCoast">Coast FIRE dnes</span></div><div class="v" id="coast">—</div></div>
         <div class="metric"><div class="l"><span data-i18n="mFire">FIRE dosiahneš</span></div><div class="v" id="fireAge">—</div><div class="s" id="fireAgeSub"></div></div>
         <div class="metric"><div class="l"><span data-i18n="mReal">Reálny výnos</span></div><div class="v" id="realReturn">—</div></div>
+        <div class="metric"><div class="l"><span data-i18n="mSave">Miera úspor</span><i class="ii" tabindex="0" data-tk="tSave">i</i></div><div class="v" id="saveRate">—</div><div class="s" id="saveRateSub"></div></div>
       </div>
 
       <div class="card">
@@ -422,6 +424,10 @@ Object.assign(I18N.sk,{
  warnShort:n=>`⚠ Výbery obsahuje len posledných ${T.yrs(n)} každého obdobia, čo je na posúdenie, či FIRE vydrží, príliš krátko. Na to použi test „Vydrží FIRE?“.`,
  noWdShort:'výbery sa netestujú', mGrewSub:'skončilo nad počiatočnou hodnotou (reálne)'
 });
+Object.assign(I18N.en,{mSave:'Savings rate',saveSub:(c,i)=>`${c} of ${i} income`,
+ tSave:'Share of your income you invest: contribution ÷ (contribution + spending). Income is assumed to be what you spend plus what you invest. Savings rate is the biggest driver of how fast you reach FIRE.'});
+Object.assign(I18N.sk,{mSave:'Miera úspor',saveSub:(c,i)=>`${c} z príjmu ${i}`,
+ tSave:'Podiel príjmu, ktorý investuješ: príspevok ÷ (príspevok + výdavky). Za príjem sa považuje to, čo minieš, plus to, čo investuješ. Miera úspor najviac ovplyvňuje, ako rýchlo dosiahneš FIRE.'});
 let LANG='en'; try{const l=localStorage.getItem('fireLang'); if(l==='sk'||l==='en') LANG=l;}catch(e){}
 let T=I18N[LANG];
 function applyLang(){
@@ -545,6 +551,9 @@ function calc(){
   $('fireAge').textContent=fl?T.ageVal(fl.age):'—';
   $('fireAgeSub').textContent=fl?T.inYear(fl.year)+' · '+T.yrsNum(yearsToFire(baseLong))+(fl.y>I.years?T.outH:''):T.notReached;
   $('realReturn').textContent=pct(real*100);
+  const incomeY=I.spend+I.c0;
+  $('saveRate').textContent=incomeY>0?T.pc(Math.round(I.c0/incomeY*100)):'—';
+  $('saveRateSub').textContent=incomeY>0?T.saveSub(euro(I.c0),euro(incomeY)):'';
   const yt=yearsToFire(baseLong);
   $('fireBig').innerHTML=yt==null?'':`<div class="n">${yt===0?'✓':T.num1(yt)}</div><div><div class="u">${yt===0?T.fireNow:T.yrsUnit(yt)}</div><div class="w">${T.ageLbl(fl.age)} · ${fl.year}</div></div>`+
     (scen.length?'<div class="scs">'+scen.map(s=>{const v=yearsToFire(s.long); return v==null?'':`<div class="sc" style="color:${s.color}">−${T.pc(s.pct)}: ${T.yrsNum(v)}</div>`;}).join('')+'</div>':'');
