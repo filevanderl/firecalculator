@@ -36,6 +36,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px 7px;b
 .ii:hover::after,.ii:focus::after{content:attr(data-tip);position:absolute;left:-8px;top:20px;width:250px;background:#172033;color:#fff;font:400 12px/1.45 Inter,system-ui,-apple-system,sans-serif;padding:9px 11px;border-radius:8px;z-index:30;box-shadow:0 6px 18px #17203340;white-space:normal;text-align:left;cursor:default}
 aside .field{grid-template-columns:1fr 92px}aside .field label{white-space:nowrap}
 .explain{max-width:860px;margin:0 auto;padding:28px 34px}.explain h2{font-size:22px;margin:0 0 6px}.explain .lead{color:var(--muted);margin:0 0 8px;font-size:15px}.explain h3{font-size:17px;margin:26px 0 8px;padding-top:20px}.explain p{font-size:14.5px;line-height:1.65;margin:0 0 10px}.explain .ex{background:#f7f9fc;border-left:3px solid var(--accent);padding:10px 14px;border-radius:6px;font-size:14px;line-height:1.6;margin:6px 0 12px}
+.warn{background:#fff7ed;border:1px solid #fdba74;color:#9a3412;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -147,9 +148,10 @@ aside .field{grid-template-columns:1fr 92px}aside .field label{white-space:nowra
       <aside class="card">
         <h2><span data-i18n="hSimSet">Nastavenie simulácie</span></h2>
         <div class="inputs">
+          <div class="field"><label><span data-i18n="lSimMode">Test</span><i class="ii" tabindex="0" data-tk="tSimMode">i</i></label><select id="simMode"><option value="fire" data-i18n="optFire">Vydrží FIRE?</option><option value="plan" data-i18n="optPlan">Môj plán od dnes</option></select></div>
           <div class="field"><label><span data-i18n="lData">Trhové dáta</span><i class="ii" tabindex="0" data-tk="tData">i</i></label><select id="simData"><option value="msci">MSCI World 1970–2025</option><option value="sp">S&amp;P 500 1928–2025</option></select></div>
-          <div class="field"><label><span data-i18n="lSimYears">Dĺžka obdobia (roky)</span><i class="ii" tabindex="0" data-tk="tSimYears">i</i></label><input id="simYears" type="number" value="25" min="5" max="60" step="1"></div>
-          <div class="field"><label><span data-i18n="lSimStart">Začať vyberať o (rokov)</span><i class="ii" tabindex="0" data-tk="tSimStart">i</i></label><input id="simStart" type="number" min="0" step="1" placeholder="auto"></div>
+          <div class="field"><label><span data-i18n="lSimYears">Dĺžka obdobia (roky)</span><i class="ii" tabindex="0" data-tk="tSimYears">i</i></label><input id="simYears" type="number" value="30" min="5" max="60" step="1"></div>
+          <div class="field" id="simStartRow"><label><span data-i18n="lSimStart">Začať vyberať o (rokov)</span><i class="ii" tabindex="0" data-tk="tSimStart">i</i></label><input id="simStart" type="number" min="0" step="1" placeholder="auto"></div>
           <div class="field"><label><span data-i18n="lFee">Poplatky fondu (% ročne)</span><i class="ii" tabindex="0" data-tk="tFee">i</i></label><input id="simFee" type="number" value="0.2" min="0" step="0.05"></div>
         </div>
         <h3><span data-i18n="hUsed">Hodnoty zo záložky Projekcia</span></h3>
@@ -158,6 +160,7 @@ aside .field{grid-template-columns:1fr 92px}aside .field label{white-space:nowra
       </aside>
 
       <main>
+        <div class="warn" id="simWarn" hidden></div>
         <div class="cards sim5">
           <div class="metric"><div class="l"><span data-i18n="mSuccess">Úspešnosť</span></div><div class="v" id="simSuccess">—</div><div class="s" id="simSuccessSub"></div></div>
           <div class="metric"><div class="l"><span data-i18n="mGrew">Portfólio narástlo</span></div><div class="v" id="simGrew">—</div><div class="s"><span data-i18n="mGrewSub"></span></div></div>
@@ -402,6 +405,23 @@ I18N.sk.infoHtml=`
 `;
 Object.assign(I18N.en,{ofStart:p=>p+'% of starting value'});Object.assign(I18N.sk,{ofStart:p=>p+' % počiatočnej hodnoty'});
 Object.assign(I18N.en,{untilFireInfo:'You keep contributing every year until you reach FIRE.',phUntil:'until FIRE'});Object.assign(I18N.sk,{untilFireInfo:'Prispievaš každý rok, až kým nedosiahneš FIRE.',phUntil:'do FIRE'});
+
+Object.assign(I18N.en,{
+ lSimMode:'Test', optFire:'Will FIRE last?', optPlan:'My plan from today',
+ tSimMode:'"Will FIRE last?" starts every historical period already retired, with a portfolio exactly at your FIRE target, and withdraws your spending every year. It answers: once I reach FIRE, could I run out? "My plan from today" replays your current portfolio, contributions and withdrawals from today.',
+ usedFire:(P,S,r,inc,iy,age,N)=>`Starting portfolio = FIRE target <b>${P}</b> (spending <b>${S}</b>/yr ÷ ${r})`+(inc?`, side income <b>${inc}</b>/yr ${iy?'for '+T.yrs(iy):'permanently'}`:'')+`. Withdrawals from year 1 for ${T.yrs(N)}. Ages assume FIRE at ${age}.`,
+ warnNoWd:(ws,N)=>`⚠ Withdrawals start in ${T.yrs(ws)}, after the ${N}-year period ends, so no withdrawals are tested and the success rate means nothing. Make the period longer, or switch the test to "Will FIRE last?".`,
+ warnShort:n=>`⚠ Only the last ${T.yrs(n)} of each period include withdrawals, which is too short to judge whether FIRE lasts. Use the "Will FIRE last?" test for that.`,
+ noWdShort:'withdrawals not tested', mGrewSub:'ended above starting value (real)'
+});
+Object.assign(I18N.sk,{
+ lSimMode:'Test', optFire:'Vydrží FIRE?', optPlan:'Môj plán od dnes',
+ tSimMode:'„Vydrží FIRE?“ začne každé historické obdobie už na dôchodku, s portfóliom presne na úrovni FIRE targetu, a každý rok vyberá tvoje výdavky. Odpovedá na otázku: keď raz dosiahnem FIRE, môžem portfólio vyčerpať? „Môj plán od dnes“ prehrá tvoje súčasné portfólio, vklady a výbery od dnes.',
+ usedFire:(P,S,r,inc,iy,age,N)=>`Počiatočné portfólio = FIRE target <b>${P}</b> (výdavky <b>${S}</b>/rok ÷ ${r})`+(inc?`, vedľajší príjem <b>${inc}</b>/rok ${iy?'počas '+(iy===1?'1 roka':iy+' rokov'):'natrvalo'}`:'')+`. Výbery od 1. roka počas ${N} rokov. Vek predpokladá FIRE vo veku ${age}.`,
+ warnNoWd:(ws,N)=>`⚠ Výbery začínajú o ${T.yrs(ws)}, až po skončení ${N}-ročného obdobia, takže sa vôbec netestujú a úspešnosť nič nehovorí. Predĺž obdobie alebo prepni test na „Vydrží FIRE?“.`,
+ warnShort:n=>`⚠ Výbery obsahuje len posledných ${T.yrs(n)} každého obdobia, čo je na posúdenie, či FIRE vydrží, príliš krátko. Na to použi test „Vydrží FIRE?“.`,
+ noWdShort:'výbery sa netestujú', mGrewSub:'skončilo nad počiatočnou hodnotou (reálne)'
+});
 let LANG='en'; try{const l=localStorage.getItem('fireLang'); if(l==='sk'||l==='en') LANG=l;}catch(e){}
 let T=I18N[LANG];
 function applyLang(){
@@ -683,23 +703,34 @@ let simState=null;
 
 function runSim(){
   const I=readInputs(), D=MKT[$('simData').value];
-  const N=Math.min(60,Math.max(5,Math.floor(+$('simYears').value||25)));
+  const N=Math.min(60,Math.max(5,Math.floor(+$('simYears').value||30)));
+  const mode=$('simMode').value;
+  $('simStartRow').style.display=mode==='fire'?'none':'';
   const sv=$('simStart').value.trim();
   let ws;
   if(sv!=='') ws=Math.max(0,Math.floor(+sv));
   else if(I.untilFire){const fe=simulate(I,0,Math.max(I.years,100-I.age,1)).fireEntry; ws=fe?fe.y+1:N;}
   else ws=I.cy;
+  // "fire" test: start retired, with a portfolio exactly at the FIRE target (today's €)
+  let S={...I}, fireAge=null;
+  if(mode==='fire'){
+    const fe=simulate(I,0,Math.max(I.years,100-I.age,1)).fireEntry;
+    fireAge=fe?I.age+fe.y:I.age;
+    S={...I,P:makeNeed({...I,mode:'today'},0).need(0),c0:0,cy:0,age:fireAge};
+    ws=0;
+  }
+  const noWd=mode==='plan'&&ws>=N;
   const fee=Math.max(0,+$('simFee').value||0)/100;
   const cpiAt=yr=>CPI[yr-CPI_FROM]/100;
   const wins=[];
   for(let s=0;s+N<=D.ret.length;s++){
-    let b=I.P, path=[b], failAt=null, cpiCum=1, minB=b, g=1;
+    let b=S.P, path=[b], failAt=null, cpiCum=1, minB=b, g=1;
     for(let t=0;t<N;t++){
       const yr=D.from+s+t, cpi=cpiAt(yr);
       const rr=(1+D.ret[s+t]/100)*(1-fee)/(1+cpi)-1;
       g*=1+rr;
       if(failAt!==null){path.push(0);continue;}
-      const contrib=(t<I.cy&&t<ws)?I.c0:0;
+      const contrib=(t<S.cy&&t<ws)?S.c0:0;
       const incOn=I.inc>0&&t>=ws&&(I.incYears===0||t<ws+I.incYears);
       const inc=incOn?(I.incIdx?I.inc:I.inc/cpiCum):0;
       const wd=t>=ws?Math.max(0,I.spend-inc):0;
@@ -710,7 +741,11 @@ function runSim(){
     wins.push({start:D.from+s,end:D.from+s+N-1,path,failAt,endB:path[N],minB,mkt:Math.pow(g,1/N)-1});
   }
   // summary of inputs used
-  $('simUsed').innerHTML=T.used(euro(I.P),euro(I.spend),euro(I.c0),I.cy,I.inc>0?euro(I.inc):null,I.incYears,ws,I.age);
+  $('simUsed').innerHTML=mode==='fire'?T.usedFire(euro(S.P),euro(I.spend),T.pc(+(I.swr*100).toFixed(2)),I.inc>0?euro(I.inc):null,I.incYears,fireAge,N):T.used(euro(I.P),euro(I.spend),euro(I.c0),I.cy,I.inc>0?euro(I.inc):null,I.incYears,ws,I.age);
+  const shortWd=mode==='plan'&&!noWd&&N-ws<20;
+  $('simWarn').hidden=!(noWd||shortWd);
+  if(noWd) $('simWarn').textContent=T.warnNoWd(ws,N);
+  else if(shortWd) $('simWarn').textContent=T.warnShort(N-ws);
   $('simDataNote').textContent=T['dn_'+$('simData').value];
   if(!wins.length){
     ['simSuccess','simGrew','simMedian','simBest','simWorst'].forEach(id=>$(id).textContent='—');
@@ -725,18 +760,19 @@ function runSim(){
   const worst=fails.length?fails[0]:sorted[0];
   $('simSuccess').textContent=T.pc(failed?Math.min(99,Math.floor((n-failed)/n*100)):100);
   $('simSuccess').className='v '+(failed/n>0.1?'bad':'good');
-  $('simSuccessSub').textContent=T.successSub(n-failed,n);
-  $('simGrew').textContent=T.pc(Math.round(wins.filter(w=>w.endB>=I.P).length/n*100));
+  if(noWd){$('simSuccess').textContent='—';$('simSuccess').className='v';}
+  $('simSuccessSub').textContent=noWd?T.noWdShort:T.successSub(n-failed,n);
+  $('simGrew').textContent=T.pc(Math.round(wins.filter(w=>w.endB>=S.P).length/n*100));
   $('simMedian').textContent=euro(med);
   $('simBest').textContent=euro(best.endB);
   $('simBestSub').textContent=T.period(best.start,best.end);
   $('simWorst').textContent=worst.failAt!==null?T.depletedShort(worst.start+worst.failAt):euro(worst.endB);
-  $('simWorstSub').textContent=T.period(worst.start,worst.end)+(worst.failAt===null?' · '+T.ofStart(Math.round(worst.endB/I.P*100)):'');
+  $('simWorstSub').textContent=T.period(worst.start,worst.end)+(worst.failAt===null?' · '+T.ofStart(Math.round(worst.endB/S.P*100)):'');
   $('simRows').innerHTML=wins.map(w=>{
-    const res=w.failAt!==null?`<span class="bad">❌ ${T.failIn(w.start+w.failAt,w.failAt+1,I.age+w.failAt)}</span>`:`<span class="good">✅ ${T.ok}</span>`;
+    const res=w.failAt!==null?`<span class="bad">❌ ${T.failIn(w.start+w.failAt,w.failAt+1,S.age+w.failAt)}</span>`:`<span class="good">✅ ${T.ok}</span>`;
     return `<tr class="${w.failAt!==null?'fail':''}"><td>${w.start}–${w.end}</td><td>${pct(w.mkt*100)}</td><td>${euro(w.minB)}</td><td><b>${euro(w.endB)}</b></td><td>${res}</td></tr>`;
   }).join('');
-  drawSim(wins,best,worst,I,ws,N);
+  drawSim(wins,best,worst,S,ws,N);
 }
 
 function drawSim(wins,best,worst,I,ws,N){
