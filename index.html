@@ -3,8 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FIRE Tracker</title>
+<title>FIRE Calculator – Coast FIRE, 4% rule &amp; historical simulation</title>
+<meta name="description" content="Free FIRE calculator: see when you can reach financial independence, your Coast FIRE number and savings rate, and test your plan against 100 years of stock market history. In English and Slovak.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='o' x1='0' y1='1' x2='0' y2='0'><stop offset='0' stop-color='%23dc2626'/><stop offset='.55' stop-color='%23f97316'/><stop offset='1' stop-color='%23fbbf24'/></linearGradient><linearGradient id='i' x1='0' y1='1' x2='0' y2='0'><stop offset='0' stop-color='%23fb923c'/><stop offset='1' stop-color='%23fef08a'/></linearGradient></defs><path fill='url(%23o)' d='M32 3c3 10 14 16 18 27 5 13-3 31-18 31S9 50 13 36c2-7 7-10 8-17 6 4 7 10 7 14 5-6 6-18 4-30z'/><path fill='url(%23i)' d='M32 30c2 6 9 10 10 17 1 8-4 13-10 13s-11-4-10-11c1-5 5-6 6-11 3 2 4 5 4 7 2-3 2-9 0-15z'/></svg>">
+<link rel="canonical" href="https://filevanderl.github.io/firecalculator/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://filevanderl.github.io/firecalculator/">
+<meta property="og:title" content="FIRE Calculator – when can you retire early?">
+<meta property="og:description" content="Free FIRE calculator with Coast FIRE, savings rate, spending scenarios and a 100-year historical stock market simulation.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"FIRE Calculator","url":"https://filevanderl.github.io/firecalculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":["en","sk"],"description":"Calculate when you reach financial independence (FIRE), your Coast FIRE number and savings rate, and test your plan against historical stock market returns."}</script>
+<script data-goatcounter="https://firecalculator.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>
 :root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#687386;--line:#e3e7ef;--accent:#2563eb;--good:#16803c;--warn:#b7791f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text)}
@@ -43,73 +52,73 @@ aside .field{grid-template-columns:1fr 92px}aside .field label{white-space:nowra
 <body>
 <div class="wrap">
   <div class="top">
-    <div><h1>FIRE Tracker</h1><div class="sub"><span data-i18n="sub">Portfolio, Coast FIRE a FIRE projekcia</span></div></div>
-    <div class="topR"><div class="lang"><button type="button" data-lang="en">EN</button><button type="button" data-lang="sk">SK</button></div><div class="small"><span data-i18n="small">Všetky hodnoty môžeš meniť — výpočty sa aktualizujú okamžite.</span></div></div>
+    <div><h1>FIRE Tracker</h1><div class="sub"><span data-i18n="sub">Portfolio, Coast FIRE and FIRE projection</span></div></div>
+    <div class="topR"><div class="lang"><button type="button" data-lang="en">EN</button><button type="button" data-lang="sk">SK</button></div><div class="small"><span data-i18n="small">Change any value — results update instantly.</span></div></div>
   </div>
 
-  <div class="tabs"><button type="button" data-tab="tabProj" class="on"><span data-i18n="tabProj">Projekcia</span></button><button type="button" data-tab="tabSim"><span data-i18n="tabSim">Historická simulácia</span></button><button type="button" data-tab="tabInfo"><span data-i18n="tabInfo">Vysvetlivky</span></button></div>
+  <div class="tabs"><button type="button" data-tab="tabProj" class="on"><span data-i18n="tabProj">Projection</span></button><button type="button" data-tab="tabSim"><span data-i18n="tabSim">Historical simulation</span></button><button type="button" data-tab="tabInfo"><span data-i18n="tabInfo">Explanations</span></button></div>
 
   <div id="tabProj">
   <div class="grid">
     <aside class="card">
-      <h2><span data-i18n="hInputs">Vstupné údaje</span></h2>
+      <h2><span data-i18n="hInputs">Inputs</span></h2>
       <div class="inputs">
-        <div class="field"><label><span data-i18n="lPortfolio">Aktuálne portfolio (€)</span><i class="ii" tabindex="0" data-tk="tPortfolio">i</i></label><input id="portfolio" type="number" value="80000" step="1000"></div>
-        <div class="field"><label><span data-i18n="lAge">Aktuálny vek</span><i class="ii" tabindex="0" data-tk="tAge">i</i></label><input id="age" type="number" value="35" step="1"></div>
-        <div class="field"><label><span data-i18n="lSpend">Ročné výdavky (€)</span><i class="ii" tabindex="0" data-tk="tSpend">i</i></label><input id="spending" type="number" value="36000" step="1000"></div>
+        <div class="field"><label><span data-i18n="lPortfolio">Current portfolio (€)</span><i class="ii" tabindex="0" data-tk="tPortfolio">i</i></label><input id="portfolio" type="number" value="80000" step="1000"></div>
+        <div class="field"><label><span data-i18n="lAge">Current age</span><i class="ii" tabindex="0" data-tk="tAge">i</i></label><input id="age" type="number" value="35" step="1"></div>
+        <div class="field"><label><span data-i18n="lSpend">Annual spending (€)</span><i class="ii" tabindex="0" data-tk="tSpend">i</i></label><input id="spending" type="number" value="36000" step="1000"></div>
       </div>
 
-      <h3><span data-i18n="hContrib">Prispievanie</span></h3>
+      <h3><span data-i18n="hContrib">Contributions</span></h3>
       <div class="inputs">
-        <div class="field"><label><span data-i18n="lContrib">Ročný príspevok (€)</span><i class="ii" tabindex="0" data-tk="tContrib">i</i></label><input id="contrib" type="number" value="12000" step="1000"></div>
-        <div class="field"><label><span data-i18n="lContribYears">Prispievať ešte (roky)</span><i class="ii" tabindex="0" data-tk="tContribYears">i</i></label><input id="contribYears" type="number" value="" min="0" step="1"></div>
+        <div class="field"><label><span data-i18n="lContrib">Annual contribution (€)</span><i class="ii" tabindex="0" data-tk="tContrib">i</i></label><input id="contrib" type="number" value="12000" step="1000"></div>
+        <div class="field"><label><span data-i18n="lContribYears">Keep contributing (years)</span><i class="ii" tabindex="0" data-tk="tContribYears">i</i></label><input id="contribYears" type="number" value="" min="0" step="1"></div>
       </div>
 
-      <h3><span data-i18n="hInc">Vedľajší príjem</span></h3>
+      <h3><span data-i18n="hInc">Side income</span></h3>
       <div class="inputs">
-        <div class="field"><label><span data-i18n="lInc">Vedľajší príjem (€/rok)</span><i class="ii" tabindex="0" data-tk="tInc">i</i></label><input id="inc" type="number" value="0" step="500" min="0"></div>
-        <div class="field"><label><span data-i18n="lIncYears">Trvanie príjmu (roky)</span><i class="ii" tabindex="0" data-tk="tIncYears">i</i></label><input id="incYears" type="number" value="0" step="1" min="0"></div>
-        <label class="check"><input type="checkbox" id="incIdx" checked><span data-i18n="lIncIdx">Príjem rastie s infláciou</span><i class="ii" tabindex="0" data-tk="tIncIdx">i</i></label>
+        <div class="field"><label><span data-i18n="lInc">Side income (€/yr)</span><i class="ii" tabindex="0" data-tk="tInc">i</i></label><input id="inc" type="number" value="0" step="500" min="0"></div>
+        <div class="field"><label><span data-i18n="lIncYears">Income duration (years)</span><i class="ii" tabindex="0" data-tk="tIncYears">i</i></label><input id="incYears" type="number" value="0" step="1" min="0"></div>
+        <label class="check"><input type="checkbox" id="incIdx" checked><span data-i18n="lIncIdx">Income grows with inflation</span><i class="ii" tabindex="0" data-tk="tIncIdx">i</i></label>
       </div>
 
-      <h3><span data-i18n="hMarket">Predpoklady trhu</span></h3>
+      <h3><span data-i18n="hMarket">Market assumptions</span></h3>
       <div class="inputs">
-        <div class="field"><label><span data-i18n="lReturn">Očakávaný výnos (%)</span><i class="ii" tabindex="0" data-tk="tReturn">i</i></label><input id="return" type="number" value="7" step="0.1"></div>
-        <div class="field"><label><span data-i18n="lInfl">Inflácia (%)</span><i class="ii" tabindex="0" data-tk="tInfl">i</i></label><input id="inflation" type="number" value="2.5" step="0.1"></div>
+        <div class="field"><label><span data-i18n="lReturn">Expected return (%)</span><i class="ii" tabindex="0" data-tk="tReturn">i</i></label><input id="return" type="number" value="7" step="0.1"></div>
+        <div class="field"><label><span data-i18n="lInfl">Inflation (%)</span><i class="ii" tabindex="0" data-tk="tInfl">i</i></label><input id="inflation" type="number" value="2.5" step="0.1"></div>
         <div class="field"><label>Withdrawal rate (%)<i class="ii" tabindex="0" data-tk="tSwr">i</i></label><input id="swr" type="number" value="4" step="0.1"></div>
       </div>
 
-      <h3><span data-i18n="hDisplay">Zobrazenie</span></h3>
+      <h3><span data-i18n="hDisplay">Display</span></h3>
       <div class="inputs">
-        <div class="field"><label><span data-i18n="lYears">Horizont grafu (roky)</span><i class="ii" tabindex="0" data-tk="tYears">i</i></label><input id="years" type="number" value="40" min="5" max="60"></div>
-        <div class="field"><label><span data-i18n="lMode">Inflácia FIRE target</span><i class="ii" tabindex="0" data-tk="tMode">i</i></label><select id="targetMode"><option value="inflated" data-i18n="optInfl">Zohľadniť infláciu</option><option value="today" data-i18n="optToday">V dnešných €</option></select></div>
+        <div class="field"><label><span data-i18n="lYears">Chart horizon (years)</span><i class="ii" tabindex="0" data-tk="tYears">i</i></label><input id="years" type="number" value="40" min="5" max="60"></div>
+        <div class="field"><label><span data-i18n="lMode">FIRE target inflation</span><i class="ii" tabindex="0" data-tk="tMode">i</i></label><select id="targetMode"><option value="inflated" data-i18n="optInfl">Adjust for inflation</option><option value="today" data-i18n="optToday">In today's €</option></select></div>
       </div>
 
-      <h3><span data-i18n="hScen">Simulácie: nižšie výdavky</span></h3>
+      <h3><span data-i18n="hScen">Scenarios: lower spending</span></h3>
       <div class="checks">
-        <label class="check"><input type="checkbox" id="s10"><i class="sw" style="background:#7c3aed"></i><span data-i18n="sc10">Výdavky −10 %</span></label>
-        <label class="check"><input type="checkbox" id="s20"><i class="sw" style="background:#0891b2"></i><span data-i18n="sc20">Výdavky −20 %</span></label>
-        <label class="check"><input type="checkbox" id="s30"><i class="sw" style="background:#db2777"></i><span data-i18n="sc30">Výdavky −30 %</span></label>
-        <label class="check"><input type="checkbox" id="sCustom"><i class="sw" style="background:#ca8a04"></i><span data-i18n="scCustom">Vlastné −</span><input class="pctIn" id="customPct" type="number" value="15" min="1" max="90" step="1"> %</label>
-        <label class="check" style="margin-top:6px"><input type="checkbox" id="addSav"><span data-i18n="lAddSav">Ušetrené peniaze investovať</span><i class="ii" tabindex="0" data-tk="tAddSav">i</i></label>
+        <label class="check"><input type="checkbox" id="s10"><i class="sw" style="background:#7c3aed"></i><span data-i18n="sc10">Spending −10%</span></label>
+        <label class="check"><input type="checkbox" id="s20"><i class="sw" style="background:#0891b2"></i><span data-i18n="sc20">Spending −20%</span></label>
+        <label class="check"><input type="checkbox" id="s30"><i class="sw" style="background:#db2777"></i><span data-i18n="sc30">Spending −30%</span></label>
+        <label class="check"><input type="checkbox" id="sCustom"><i class="sw" style="background:#ca8a04"></i><span data-i18n="scCustom">Custom −</span><input class="pctIn" id="customPct" type="number" value="15" min="1" max="90" step="1"> %</label>
+        <label class="check" style="margin-top:6px"><input type="checkbox" id="addSav"><span data-i18n="lAddSav">Invest the savings</span><i class="ii" tabindex="0" data-tk="tAddSav">i</i></label>
       </div>
 
       <div class="note" style="font-size:11px">
-        <span data-i18n="note">FIRE target = (ročné výdavky − vedľajší príjem) / withdrawal rate. Ak je príjem dočasný, target zahŕňa aj sumu na pokrytie výdavkov počas rokov s príjmom, aby po jeho skončení zostalo v portfóliu dosť. Coast FIRE počíta, koľko musí byť investované dnes, aby samotný rast portfólia dosiahol FIRE target na konci horizontu. Vek FIRE sa počíta až do 100 rokov, aj keď je mimo horizontu grafu. Od roku po dosiahnutí FIRE sa vklady zastavia a z portfólia každý rok vyberáš výdavky mínus vedľajší príjem.</span>
+        <span data-i18n="note">FIRE target = (annual spending − side income) / withdrawal rate. If the side income is temporary, the target also covers spending during the income years, so enough is left once it ends. Coast FIRE is how much you need invested today for growth alone to reach the FIRE target at the end of the horizon. FIRE age is calculated up to age 100, even beyond the chart horizon. From the year after FIRE, contributions stop and you withdraw spending minus side income from the portfolio each year.</span>
       </div>
     </aside>
 
     <main>
       <div class="cards">
-        <div class="metric"><div class="l"><span data-i18n="mTarget">FIRE target dnes</span></div><div class="v" id="fireNow">—</div><div class="s" id="fireNowSub"></div></div>
-        <div class="metric"><div class="l"><span data-i18n="mCoast">Coast FIRE dnes</span></div><div class="v" id="coast">—</div></div>
-        <div class="metric"><div class="l"><span data-i18n="mFire">FIRE dosiahneš</span></div><div class="v" id="fireAge">—</div><div class="s" id="fireAgeSub"></div></div>
-        <div class="metric"><div class="l"><span data-i18n="mReal">Reálny výnos</span></div><div class="v" id="realReturn">—</div></div>
-        <div class="metric"><div class="l"><span data-i18n="mSave">Miera úspor</span><i class="ii" tabindex="0" data-tk="tSave">i</i></div><div class="v" id="saveRate">—</div><div class="s" id="saveRateSub"></div></div>
+        <div class="metric"><div class="l"><span data-i18n="mTarget">FIRE target today</span></div><div class="v" id="fireNow">—</div><div class="s" id="fireNowSub"></div></div>
+        <div class="metric"><div class="l"><span data-i18n="mCoast">Coast FIRE today</span></div><div class="v" id="coast">—</div></div>
+        <div class="metric"><div class="l"><span data-i18n="mFire">FIRE reached at</span></div><div class="v" id="fireAge">—</div><div class="s" id="fireAgeSub"></div></div>
+        <div class="metric"><div class="l"><span data-i18n="mReal">Real return</span></div><div class="v" id="realReturn">—</div></div>
+        <div class="metric"><div class="l"><span data-i18n="mSave">Savings rate</span><i class="ii" tabindex="0" data-tk="tSave">i</i></div><div class="v" id="saveRate">—</div><div class="s" id="saveRateSub"></div></div>
       </div>
 
       <div class="card">
-        <div class="chartHead"><h2><span data-i18n="hChart">Vývoj portfólia</span></h2><div class="fireBig" id="fireBig"></div></div>
+        <div class="chartHead"><h2><span data-i18n="hChart">Portfolio growth</span></h2><div class="fireBig" id="fireBig"></div></div>
         <div class="chart" id="chartWrap">
           <div id="chartHost"></div>
           <div class="tooltip" id="tooltip"></div>
@@ -117,7 +126,7 @@ aside .field{grid-template-columns:1fr 92px}aside .field label{white-space:nowra
         <div class="legend">
           <span><i class="dot" style="background:#2563eb"></i>Portfolio</span>
           <span><i class="dot" style="background:#dc2626"></i>FIRE target</span>
-          <span><i class="dot" style="background:#16a34a"></i><span data-i18n="lgCum">Moje kumulatívne vklady</span></span>
+          <span><i class="dot" style="background:#16a34a"></i><span data-i18n="lgCum">My cumulative contributions</span></span>
           <span>🟢 Coast FIRE</span>
           <span>🔥 FIRE</span>
           <span id="scenLegend" style="display:contents"></span>
@@ -126,9 +135,9 @@ aside .field{grid-template-columns:1fr 92px}aside .field label{white-space:nowra
       </div>
 
       <div class="card" style="margin-top:18px">
-        <h2><span data-i18n="hCompare">Porovnanie scenárov</span></h2>
+        <h2><span data-i18n="hCompare">Scenario comparison</span></h2>
         <div style="overflow:auto"><table><thead><tr>
-          <th><span data-i18n="thScen">Scenár</span></th><th><span data-i18n="thSpend">Výdavky / rok</span></th><th><span data-i18n="mTarget">FIRE target dnes</span></th><th><span data-i18n="mCoast">Coast FIRE dnes</span></th><th><span data-i18n="thYrs">Rokov do FIRE</span></th><th><span data-i18n="thFireAge">FIRE vo veku</span></th><th><span data-i18n="thYear">Rok</span></th><th><span data-i18n="thDiff">Oproti základu</span></th>
+          <th><span data-i18n="thScen">Scenario</span></th><th><span data-i18n="thSpend">Spending / yr</span></th><th><span data-i18n="mTarget">FIRE target today</span></th><th><span data-i18n="mCoast">Coast FIRE today</span></th><th><span data-i18n="thYrs">Years to FIRE</span></th><th><span data-i18n="thFireAge">FIRE at age</span></th><th><span data-i18n="thYear">Year</span></th><th><span data-i18n="thDiff">vs. base</span></th>
         </tr></thead><tbody id="scenRows"></tbody></table></div>
         <div class="info" id="scenHint"></div>
       </div>
@@ -136,60 +145,94 @@ aside .field{grid-template-columns:1fr 92px}aside .field label{white-space:nowra
   </div>
 
   <div class="card" style="margin-top:18px">
-    <h2><span data-i18n="hYearly">Ročná projekcia (základný scenár)</span></h2>
+    <h2><span data-i18n="hYearly">Yearly projection (base scenario)</span></h2>
     <div style="overflow:auto"><table><thead><tr>
-      <th><span data-i18n="thYear">Rok</span></th><th><span data-i18n="thAge">Vek</span></th><th><span data-i18n="thStart">Portfolio zač.</span></th><th><span data-i18n="thMyContrib">Môj vklad</span></th><th><span data-i18n="thRet">Výnos</span></th><th><span data-i18n="thSpendY">Výdavky</span></th><th><span data-i18n="thInc">Vedľ. príjem</span></th><th><span data-i18n="thWd">Výber z portfólia</span></th><th><span data-i18n="thWdRate">Miera výberu</span></th><th><span data-i18n="thEnd">Portfolio koniec</span></th><th>FIRE target</th><th><span data-i18n="thStatus">Stav</span></th>
+      <th><span data-i18n="thYear">Year</span></th><th><span data-i18n="thAge">Age</span></th><th><span data-i18n="thStart">Start balance</span></th><th><span data-i18n="thMyContrib">My contribution</span></th><th><span data-i18n="thRet">Return</span></th><th><span data-i18n="thSpendY">Spending</span></th><th><span data-i18n="thInc">Side income</span></th><th><span data-i18n="thWd">Withdrawal</span></th><th><span data-i18n="thWdRate">Withdrawal rate</span></th><th><span data-i18n="thEnd">End balance</span></th><th>FIRE target</th><th><span data-i18n="thStatus">Status</span></th>
     </tr></thead><tbody id="rows"></tbody></table></div>
   </div>
   </div>
 
-  <div id="tabInfo" hidden><div class="card explain" id="infoBody"></div></div>
+  <div id="tabInfo" hidden><div class="card explain" id="infoBody">
+<h2>Key terms explained</h2>
+<p class="lead">A short guide to the ideas behind this tracker.</p>
+
+<h3>🔥 FIRE: Financial Independence, Retire Early</h3>
+<p>Financial independence means your investments can pay for your life. Once your portfolio is large enough, you can withdraw from it every year to cover your spending, and it should last for the rest of your life, without needing a salary. From then on, work becomes a choice rather than a necessity.</p>
+<p>"Retire early" is the optional part. Many people who reach FIRE keep working, but on their own terms: fewer hours, a different job, a passion project or a sabbatical. The real goal is freedom of choice, not necessarily stopping work altogether.</p>
+<p>FIRE is driven mainly by two things you control: how much you spend and how much you save. Lower spending helps twice, because you save more each year <em>and</em> you need a smaller portfolio to support yourself.</p>
+
+<h3>🎯 FIRE target and the 4% rule</h3>
+<p>Your FIRE target is the portfolio size you need to be financially independent. The common rule of thumb is <b>FIRE target = annual spending ÷ withdrawal rate</b>. With the classic 4% withdrawal rate, that's 25 times your annual spending.</p>
+<div class="ex">Example: spending €36,000 a year → €36,000 ÷ 0.04 = <b>€900,000</b>.</div>
+<p>The 4% rule comes from US studies of historical stock and bond returns (the best known being the Trinity Study). They found that withdrawing 4% of the starting portfolio, then raising it with inflation each year, survived almost every 30-year period in history. It's a guideline, not a guarantee. For retirements longer than 30 years, many people use 3.25–3.5% to be safer.</p>
+
+<h3>🟢 Coast FIRE</h3>
+<p>Coast FIRE is the point where you've already invested enough that, <b>even if you never add another euro</b>, compound growth alone will carry your portfolio to your FIRE target by a chosen age.</p>
+<p>After reaching Coast FIRE you still need to earn enough to cover your living costs, but you no longer need to save for retirement. That's a big shift: you could take a lower-paid but more enjoyable job, work part-time, or take a long break, knowing your retirement is already funded. You're "coasting" toward FIRE.</p>
+<div class="ex">Example: you're 35, your FIRE target in 30 years is about €1.89 million (with inflation), and you expect 7% a year. €1.89M ÷ 1.07³⁰ ≈ <b>€248,000</b>. If you already have that invested, you've reached Coast FIRE, and the money only needs time.</div>
+<p>In this tracker, <b>Coast FIRE today</b> is the amount you'd need invested now, and the 🟢 marker shows the year you cross that line.</p>
+
+<h3>📈 Nominal vs real return</h3>
+<p>A nominal return is what you see on your statement. A real return is what's left after inflation, which is what actually increases your purchasing power. Approximately, real ≈ nominal − inflation. Long-term world stocks have delivered roughly 4–5% real, so about 6.5–8% nominal with 2–3% inflation. Recent years with 10%+ returns were unusually strong and shouldn't be expected forever.</p>
+
+<h3>📉 Sequence-of-returns risk</h3>
+<p>The order of returns matters once you start withdrawing. A crash in your first years of FIRE hurts much more than the same crash 15 years later, because you're selling investments at low prices to pay for living costs, and that money never recovers. This is why the FIRE target uses a cautious withdrawal rate instead of the average return, and why the Historical simulation tab replays real market history, including the bad starting years.</p>
+
+<h3>💶 Side income in FIRE</h3>
+<p>FIRE doesn't have to mean zero income. Child benefits, rental income, part-time work or a small business all reduce how much you need to withdraw. Every €1,000 of permanent yearly income lowers your FIRE target by about €25,000 at a 4% withdrawal rate. Temporary income (for a set number of years) helps less, but still bridges the early, riskiest years.</p>
+
+<h3>🧪 Historical simulation and success rate</h3>
+<p>The success rate shows in what share of past market periods your plan would have lasted. For example, 91% means the portfolio survived 29 of 32 historical 25-year periods. It tells you how robust a plan was in the past, not what will happen next. Many people aim for 90–95%+, and plan to spend a little less in bad years.</p>
+
+<h3>Other variations you may hear about</h3>
+<p><b>Lean FIRE:</b> financial independence on a minimal budget. <b>Fat FIRE:</b> with a comfortable or generous budget. <b>Barista FIRE:</b> a portfolio that covers most costs, with a part-time job covering the rest (often for health insurance or social contributions).</p>
+</div></div>
 
   <div id="tabSim" hidden>
     <div class="grid">
       <aside class="card">
-        <h2><span data-i18n="hSimSet">Nastavenie simulácie</span></h2>
+        <h2><span data-i18n="hSimSet">Simulation settings</span></h2>
         <div class="inputs">
-          <div class="field"><label><span data-i18n="lSimMode">Test</span><i class="ii" tabindex="0" data-tk="tSimMode">i</i></label><select id="simMode"><option value="fire" data-i18n="optFire">Vydrží FIRE?</option><option value="plan" data-i18n="optPlan">Môj plán od dnes</option></select></div>
-          <div class="field"><label><span data-i18n="lData">Trhové dáta</span><i class="ii" tabindex="0" data-tk="tData">i</i></label><select id="simData"><option value="msci">MSCI World 1970–2025</option><option value="sp">S&amp;P 500 1928–2025</option></select></div>
-          <div class="field"><label><span data-i18n="lSimYears">Dĺžka obdobia (roky)</span><i class="ii" tabindex="0" data-tk="tSimYears">i</i></label><input id="simYears" type="number" value="30" min="5" max="60" step="1"></div>
-          <div class="field" id="simStartRow"><label><span data-i18n="lSimStart">Začať vyberať o (rokov)</span><i class="ii" tabindex="0" data-tk="tSimStart">i</i></label><input id="simStart" type="number" min="0" step="1" placeholder="auto"></div>
-          <div class="field"><label><span data-i18n="lFee">Poplatky fondu (% ročne)</span><i class="ii" tabindex="0" data-tk="tFee">i</i></label><input id="simFee" type="number" value="0.2" min="0" step="0.05"></div>
+          <div class="field"><label><span data-i18n="lSimMode">Test</span><i class="ii" tabindex="0" data-tk="tSimMode">i</i></label><select id="simMode"><option value="fire" data-i18n="optFire">Will FIRE last?</option><option value="plan" data-i18n="optPlan">My plan from today</option></select></div>
+          <div class="field"><label><span data-i18n="lData">Market data</span><i class="ii" tabindex="0" data-tk="tData">i</i></label><select id="simData"><option value="msci">MSCI World 1970–2025</option><option value="sp">S&amp;P 500 1928–2025</option></select></div>
+          <div class="field"><label><span data-i18n="lSimYears">Period length (years)</span><i class="ii" tabindex="0" data-tk="tSimYears">i</i></label><input id="simYears" type="number" value="30" min="5" max="60" step="1"></div>
+          <div class="field" id="simStartRow"><label><span data-i18n="lSimStart">Start withdrawals in (years)</span><i class="ii" tabindex="0" data-tk="tSimStart">i</i></label><input id="simStart" type="number" min="0" step="1" placeholder="auto"></div>
+          <div class="field"><label><span data-i18n="lFee">Fund fees (% / yr)</span><i class="ii" tabindex="0" data-tk="tFee">i</i></label><input id="simFee" type="number" value="0.2" min="0" step="0.05"></div>
         </div>
-        <h3><span data-i18n="hUsed">Hodnoty zo záložky Projekcia</span></h3>
+        <h3><span data-i18n="hUsed">Values from the Projection tab</span></h3>
         <div class="small" id="simUsed"></div>
-        <div class="note" style="font-size:11px"><span data-i18n="noteSim"></span> <span id="simDataNote"></span></div>
+        <div class="note" style="font-size:11px"><span data-i18n="noteSim">Every historical period of the chosen length is replayed with your portfolio, using actual yearly stock returns (incl. dividends) and actual US inflation. All amounts are in today's € (inflation-adjusted): spending stays constant in real terms and contributions stop when withdrawals begin. Past returns don't guarantee future results.</span> <span id="simDataNote"></span></div>
       </aside>
 
       <main>
         <div class="warn" id="simWarn" hidden></div>
         <div class="cards sim5">
-          <div class="metric"><div class="l"><span data-i18n="mSuccess">Úspešnosť</span></div><div class="v" id="simSuccess">—</div><div class="s" id="simSuccessSub"></div></div>
-          <div class="metric"><div class="l"><span data-i18n="mGrew">Portfólio narástlo</span></div><div class="v" id="simGrew">—</div><div class="s"><span data-i18n="mGrewSub"></span></div></div>
-          <div class="metric"><div class="l"><span data-i18n="mMedian">Medián na konci</span></div><div class="v" id="simMedian">—</div><div class="s"><span data-i18n="realEur"></span></div></div>
-          <div class="metric"><div class="l"><span data-i18n="mBest">Najlepšie obdobie</span></div><div class="v" id="simBest">—</div><div class="s" id="simBestSub"></div></div>
-          <div class="metric"><div class="l"><span data-i18n="mWorst">Najhoršie obdobie</span></div><div class="v" id="simWorst">—</div><div class="s" id="simWorstSub"></div></div>
+          <div class="metric"><div class="l"><span data-i18n="mSuccess">Success rate</span></div><div class="v" id="simSuccess">—</div><div class="s" id="simSuccessSub"></div></div>
+          <div class="metric"><div class="l"><span data-i18n="mGrew">Portfolio grew</span></div><div class="v" id="simGrew">—</div><div class="s"><span data-i18n="mGrewSub">ended above starting value (real)</span></div></div>
+          <div class="metric"><div class="l"><span data-i18n="mMedian">Median end value</span></div><div class="v" id="simMedian">—</div><div class="s"><span data-i18n="realEur">in today's €</span></div></div>
+          <div class="metric"><div class="l"><span data-i18n="mBest">Best period</span></div><div class="v" id="simBest">—</div><div class="s" id="simBestSub"></div></div>
+          <div class="metric"><div class="l"><span data-i18n="mWorst">Worst period</span></div><div class="v" id="simWorst">—</div><div class="s" id="simWorstSub"></div></div>
         </div>
         <div class="card">
-          <h2><span data-i18n="hSimChart">Portfólio v každom historickom období</span></h2>
+          <h2><span data-i18n="hSimChart">Portfolio in every historical period (today's €)</span></h2>
           <div class="chart" id="simWrap" style="height:max(460px,58vh)">
             <div id="simHost" style="width:100%;height:100%"></div>
             <div class="tooltip" id="simTip"></div>
           </div>
           <div class="legend">
-            <span><i class="dot" style="background:#2563eb88"></i><span data-i18n="lgOk">Vydržalo</span></span>
-            <span><i class="dot" style="background:#dc2626"></i><span data-i18n="lgFail">Vyčerpané</span></span>
-            <span><i class="dot" style="background:#16a34a"></i><span data-i18n="lgBest">Najlepšie</span></span>
-            <span><i class="dot" style="background:#7c3aed"></i><span data-i18n="lgWorst">Najhoršie</span></span>
-            <span><i class="dot" style="background:#64748b"></i><span data-i18n="lgStart">Počiatočná hodnota</span></span>
+            <span><i class="dot" style="background:#2563eb88"></i><span data-i18n="lgOk">Lasted</span></span>
+            <span><i class="dot" style="background:#dc2626"></i><span data-i18n="lgFail">Depleted</span></span>
+            <span><i class="dot" style="background:#16a34a"></i><span data-i18n="lgBest">Best</span></span>
+            <span><i class="dot" style="background:#7c3aed"></i><span data-i18n="lgWorst">Worst</span></span>
+            <span><i class="dot" style="background:#64748b"></i><span data-i18n="lgStart">Starting value</span></span>
           </div>
         </div>
       </main>
     </div>
     <div class="card" style="margin-top:18px">
-      <h2><span data-i18n="hSimTable">Všetky obdobia</span></h2>
+      <h2><span data-i18n="hSimTable">All periods</span></h2>
       <div style="overflow:auto"><table><thead><tr>
-        <th><span data-i18n="thPeriod">Obdobie</span></th><th><span data-i18n="thMkt">Reálny výnos trhu p. a.</span></th><th><span data-i18n="thMin">Najnižšia hodnota</span></th><th><span data-i18n="thEndReal">Hodnota na konci</span></th><th><span data-i18n="thResult">Výsledok</span></th>
+        <th><span data-i18n="thPeriod">Period</span></th><th><span data-i18n="thMkt">Market real return p.a.</span></th><th><span data-i18n="thMin">Lowest value</span></th><th><span data-i18n="thEndReal">End value (real)</span></th><th><span data-i18n="thResult">Result</span></th>
       </tr></thead><tbody id="simRows"></tbody></table></div>
     </div>
   </div>
@@ -428,6 +471,9 @@ Object.assign(I18N.en,{mSave:'Savings rate',saveSub:(c,i)=>`${c} of ${i} income`
  tSave:'Share of your income you invest: contribution ÷ (contribution + spending). Income is assumed to be what you spend plus what you invest. Savings rate is the biggest driver of how fast you reach FIRE.'});
 Object.assign(I18N.sk,{mSave:'Miera úspor',saveSub:(c,i)=>`${c} z príjmu ${i}`,
  tSave:'Podiel príjmu, ktorý investuješ: príspevok ÷ (príspevok + výdavky). Za príjem sa považuje to, čo minieš, plus to, čo investuješ. Miera úspor najviac ovplyvňuje, ako rýchlo dosiahneš FIRE.'});
+const tracked=new Set();
+function track(name){ if(tracked.has(name)) return; tracked.add(name);
+  try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:'event/'+name,title:name,event:true}); }catch(e){} }
 let LANG='en'; try{const l=localStorage.getItem('fireLang'); if(l==='sk'||l==='en') LANG=l;}catch(e){}
 let T=I18N[LANG];
 function applyLang(){
@@ -439,7 +485,7 @@ function applyLang(){
   $('contribYears').placeholder=T.phUntil;
 }
 document.querySelectorAll('.ii').forEach(i=>i.addEventListener('click',e=>{e.preventDefault();i.focus();}));
-document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{LANG=b.dataset.lang; try{localStorage.setItem('fireLang',LANG)}catch(e){} applyLang(); calc();}));
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{LANG=b.dataset.lang; track('lang-'+LANG); try{localStorage.setItem('fireLang',LANG)}catch(e){} applyLang(); calc();}));
 
 const euro=n=>new Intl.NumberFormat(LANG==='sk'?'sk-SK':'en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
 const pct=n=>T.pc(n.toFixed(2));
@@ -823,11 +869,15 @@ function onSimMove(e){
 $('simWrap').addEventListener('mousemove',onSimMove);
 $('simWrap').addEventListener('mouseleave',()=>{$('simTip').style.opacity=0;const hl=$('simHost').querySelector('#simHL'); if(hl) hl.setAttribute('opacity',0);});
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  track('tab-'+b.dataset.tab);
   document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
   ['tabProj','tabSim','tabInfo'].forEach(id=>$(id).hidden=id!==b.dataset.tab);
   calc();
 }));
 
+['s10','s20','s30','sCustom','addSav'].forEach(id=>$(id).addEventListener('change',()=>track('scenario')));
+['simMode','simData','simYears','simStart','simFee'].forEach(id=>$(id).addEventListener('change',()=>track('simulation-settings')));
+['portfolio','age','spending','contrib','contribYears','inc','incYears','return','inflation','swr','years'].forEach(id=>$(id).addEventListener('change',()=>track('edited-inputs')));
 window.addEventListener('resize',calc); applyLang(); calc();
 </script>
 </body>
